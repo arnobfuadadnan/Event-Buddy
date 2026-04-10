@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  padding: 0;
+  margin: 0;
+  background-color: #ffffff;
+}
+
+:root {
+  --primary: #ffffff;
+  --secondary: #eaeaea;
+  --tertiary: #2b79d3ab;
+
+  --book-width: 240px;
+  --book-height: 280px;
+  --book-depth: 56px;
+  --book-color: #c6c6c6;
+  --accents-3: #ccc;
+  --accents-1: #ffffff;
+  --geist-background: #ffffff;
+  --book-border-radius: 5.4px 1.8px 1.8px 5.4px;
+  --hover-rotate: -20deg;
+  --hover-scale: 1.066;
+  --hover-translate-x: -0.5em;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.custom-quill {
+  border-width: 1px !important;
+  border-radius: 25px;
+}
+
+.custom-quill .ql-container,
+.custom-quill .ql-editor {
+  border: none !important;
+  color: #000000 !important;
+}
+
+.custom-quill .ql-toolbar {
+  border: none !important;
+  border-bottom: 1px solid #a09f9f50 !important;
+  color: #cfcece !important;
+  /* background: #ffffff; */
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Book design starts from here */
+
+/* Course 1 */
+.course-1 {
+  --book-color: #c6c6c6; /* Change to desired color */
+}
+
+/* Course 2 */
+.course-2 {
+  --book-color: #505050; /* Change to desired color */
+}
+
+/* Course 3 */
+.course-3 {
+  --book-color: #acacac; /* Change to desired color */
+}
+
+/* Course 4 */
+.course-4 {
+  --book-color: #f4f4f4; /* Change to desired color */
+}
+
+/* Hover Animation Variables */
+/* :root {
+  --hover-rotate: -20deg;
+  --hover-scale: 1.066;
+  --hover-translate-x: -0.5em;
+} */
+
+.book-container {
+  perspective: 900px;
+  display: inline-block;
+  margin-right: 1em;
+}
+
+.book-rotate-wrapper {
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.6s ease;
+  transform: rotate(0deg);
+  position: relative;
+  transform-style: preserve-3d;
+  width: var(--book-width);
+  height: var(--book-height);
+  box-shadow: none;
+}
+
+.book-rotate-wrapper:hover {
+  transform: scale(var(--hover-scale)) rotateY(var(--hover-rotate))
+    translateX(var(--hover-translate-x));
+}
+
+.book {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+  border-radius: var(--book-border-radius);
+  background: var(--book-color);
+  transform-style: preserve-3d;
+}
+
+.book-bind {
+  width: 24px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.1),
+    rgba(255, 255, 255, 0.4)
+  );
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.book-content {
+  padding: 20px;
+  transform: translateZ(
+    24px
+  ); /* Adjust based on the bind's width to lay on top of the bind */
+}
+
+.guides_side__D9UwQ {
+  background: linear-gradient(90deg, var(--accents-3) 0, transparent 30%),
+    linear-gradient(var(--geist-background), var(--accents-1));
+  height: calc(var(--book-height) - 2 * 3px);
+  width: calc(var(--book-depth) - 2px);
+  top: 3px;
+  position: absolute;
+  transform: translateX(calc(var(--book-width) - var(--book-depth) / 2 - 3px))
+    rotateY(90deg) translateX(calc(var(--book-depth) / 2));
+}
+
+.guides_back__SaY73 {
+  position: absolute;
+  left: 0;
+  width: var(--book-width);
+  height: var(--book-height);
+  border-radius: var(--book-border-radius);
+  background: var(--book-color);
+  transform: translateZ(calc(-1 * var(--book-depth)));
+}
